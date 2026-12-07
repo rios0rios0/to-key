@@ -12,6 +12,8 @@
 
 ```
 .
+├── .changes/unreleased/          # chlog fragments, one per change (see below)
+├── .github/                      # Copilot instructions, code-review skill, PR workflows
 ├── Build/                        # Pre-built .app and .ipa bundles
 │   ├── To Key.app
 │   └── To Key.ipa
@@ -20,7 +22,8 @@
 │   ├── To Key.xcodeproj/         # Xcode project configuration (project.pbxproj)
 │   └── To Key/
 │       ├── main.m                # Application entry point
-│       ├── AppDelegate.h/.m      # App lifecycle; sets up UINavigationController
+│       ├── AppDelegate.h/.m      # App lifecycle; adds the navigation controller's view to the window
+│       ├── MainWindow.xib        # Instantiates the window, UINavigationController, and root MasterViewController
 │       ├── MasterViewController.h/.m/.xib  # UITableView master list (crack-mes + password tool)
 │       ├── DetailViewController.h/.m/.xib  # Keygen input/output view (4 algorithm implementations)
 │       ├── PasswordViewController.h/.m/.xib # Password generator with 4 vertical sliders
@@ -29,6 +32,9 @@
 │       ├── To Key-Prefix.pch    # Precompiled header (UIKit + Foundation)
 │       ├── en.lproj/             # English localization strings
 │       └── *.png                 # App icons, backgrounds, per-author avatar icons
+├── AGENTS.md                     # Shared agent instructions (CLAUDE.md imports it)
+├── CHANGELOG.md                  # Generated from .changes/ by chlog; never edit by hand
+├── CLAUDE.md                     # The single line @AGENTS.md
 ├── CONTRIBUTING.md               # Historical build information
 ├── LICENSE                       # MIT License
 └── README.md                     # Project documentation
