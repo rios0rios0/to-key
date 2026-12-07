@@ -24,9 +24,9 @@ See `.github/copilot-instructions.md` for the same guidance phrased for Copilot,
 
 ## Architecture
 
-- Master-detail under a `UINavigationController` (set up in `AppDelegate.m`). `MasterViewController` is a `UITableView` whose rows come from `OptionsList.plist` — name, description, icon per entry. Add menu entries there, never hardcode them.
-- **Keygen dispatch is by title string.** `DetailViewController.m`'s `textView:shouldChangeTextInRange:` selects the algorithm by string-comparing `self.title` against literal challenge names (`@"~EvilCode's Keygen-Me #1"`, `@"KeygenMe #1"`, `@"Ghost Keygen-me"`, `@"Muckis Crackme #2"`). Adding a keygen requires both an `OptionsList.plist` entry **and** a matching `self.title` branch plus its method — the two are coupled only through that exact string.
-- `PasswordViewController.m` keeps the four sliders' total ≤ 20 (enforced in `ChangeSlider:`) and emits 15 passwords per run via `rand()` over a pool concatenated from the enabled character classes.
+- Master-detail under a `UINavigationController`, instantiated with its root `MasterViewController` in `MainWindow.xib`; `AppDelegate.m` only adds its view to the window. `MasterViewController` is a `UITableView` whose rows come from `OptionsList.plist` — name, description, icon per entry. Add menu entries there, never hardcode them.
+- **Keygen dispatch is by title string.** `DetailViewController.m`'s `textView:shouldChangeTextInRange:replacementText:` selects the algorithm by string-comparing `self.title` against literal challenge names (`@"~EvilCode's Keygen-Me #1"`, `@"KeygenMe #1"`, `@"Ghost Keygen-me"`, `@"Muckis Crackme #2"`). Adding a keygen requires both an `OptionsList.plist` entry **and** a matching `self.title` branch plus its method — the two are coupled only through that exact string.
+- `PasswordViewController.m` caps the four sliders' total at 20 (enforced in `ChangeSlider:`, re-checked in `Process:`); keep that cap when changing the generator.
 
 <!-- chlog:start -->
 ## Changelog (chlog) — MANDATORY

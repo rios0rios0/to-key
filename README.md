@@ -42,7 +42,8 @@ Project/
   To Key.xcodeproj/          # Xcode project configuration
   To Key/
     main.m                   # Application entry point
-    AppDelegate.h/.m         # App lifecycle, sets up UINavigationController
+    AppDelegate.h/.m         # App lifecycle, adds the navigation controller's view to the window
+    MainWindow.xib           # Instantiates the window, UINavigationController, and root MasterViewController
     MasterViewController.h/.m/.xib  # Table view listing crack-mes and password tools
     DetailViewController.h/.m/.xib  # Keygen input/output view with 4 algorithm implementations
     PasswordViewController.h/.m/.xib  # Password generator with 4 vertical sliders
