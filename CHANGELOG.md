@@ -22,6 +22,13 @@ Exceptions are acceptable depending on the circumstances (critical bug fixes tha
 
 ## [Unreleased]
 
+## [0.5.3] - 2026-12-09
+
+### Changed
+
+- corrected `AGENTS.md`, `.github/copilot-instructions.md`, `README.md`, and the code-review skill to name the full `textView:shouldChangeTextInRange:replacementText:` method, place the navigation setup in `MainWindow.xib`, and drop test and layering checks that do not apply here
+- updated the shared ignore rules of `rios0rios0/pipelines` in `.gitignore`
+
 ## [0.5.2] - 2026-11-04
 
 ### Changed

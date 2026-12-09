@@ -1,3 +1,0 @@
-kind: 'Changed'
-body: 'corrected `AGENTS.md`, `.github/copilot-instructions.md`, `README.md`, and the code-review skill to name the full `textView:shouldChangeTextInRange:replacementText:` method, place the navigation setup in `MainWindow.xib`, and drop test and layering checks that do not apply here'
-time: '2026-12-07T09:59:05.1820761Z'
